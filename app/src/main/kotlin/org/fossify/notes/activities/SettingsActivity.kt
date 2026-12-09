@@ -26,6 +26,7 @@ import org.fossify.commons.extensions.viewBinding
 import org.fossify.commons.helpers.IS_CUSTOMIZING_COLORS
 import org.fossify.commons.helpers.NavigationIcon
 import org.fossify.commons.helpers.PROTECTION_FINGERPRINT
+import org.fossify.commons.helpers.RosenwegEinstellungen
 import org.fossify.commons.helpers.SHOW_ALL_TABS
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.helpers.isQPlus
@@ -40,6 +41,7 @@ import org.fossify.notes.dialogs.ExportNotesDialog
 import org.fossify.notes.dialogs.ManageAutoBackupsDialog
 import org.fossify.notes.extensions.cancelScheduledAutomaticBackup
 import org.fossify.notes.extensions.config
+import org.fossify.notes.extensions.launchAbout
 import org.fossify.notes.extensions.requestUnlockNotes
 import org.fossify.notes.extensions.scheduleNextAutomaticBackup
 import org.fossify.notes.extensions.updateWidgets
@@ -82,6 +84,8 @@ class SettingsActivity : SimpleActivity() {
 
         setupEdgeToEdge(padBottomSystem = listOf(binding.settingsNestedScrollview))
         setupMaterialScrollListener(binding.settingsNestedScrollview, binding.settingsAppbar)
+        // Rosenweg: gemeinsamer Abschnitt (Konto und Nextcloud, Updates, Ueber) ganz oben
+        RosenwegEinstellungen.einbinden(this, binding.settingsHolder) { launchAbout() }
     }
 
     override fun onResume() {
@@ -89,12 +93,8 @@ class SettingsActivity : SimpleActivity() {
         setupTopAppBar(binding.settingsAppbar, NavigationIcon.Arrow)
 
         setupCustomizeColors()
-        binding.settingsRwUpdatesHolder.setOnClickListener {
-            ch.rosenweg4303.updater.RosenwegUpdater.jetztPruefen(this)
-        }
         setupUseEnglish()
         setupLanguage()
-        setupNextcloud()
         setupAutosaveNotes()
         setupDisplaySuccess()
         setupClickableLinks()
@@ -157,19 +157,6 @@ class SettingsActivity : SimpleActivity() {
                 }
             }
         }
-
-    /** Rosenweg: Anmeldung an der Nextcloud, damit Notizen dort liegen. */
-    private fun setupNextcloud() {
-        val konto = ch.rosenweg4303.cloud.KontoSpeicher(this).laden()
-        binding.settingsNextcloud.text = if (konto == null) {
-            getString(R.string.rw_nextcloud_aus)
-        } else {
-            getString(R.string.rw_nextcloud_an, konto.benutzer)
-        }
-        binding.settingsNextcloudHolder.setOnClickListener {
-            startActivity(android.content.Intent(this, ch.rosenweg4303.cloud.AnmeldenActivity::class.java))
-        }
-    }
 
     private fun setupCustomizeColors() {
         binding.settingsColorCustomizationHolder.setOnClickListener {
