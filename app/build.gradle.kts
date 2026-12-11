@@ -84,9 +84,12 @@ android {
     }
 
     flavorDimensions.add("variants")
+    // Rosenweg: foss = APK fuer Rosenweg /apps (mit Rosenweg Updater), gplay = AAB fuer Google Play
+    // (ohne Updater; src/gplay/AndroidManifest.xml nimmt Play-heikle Rechte heraus). Gebaut von
+    // Rosenweg/Website android-release.yml mit play: true (:app:bundleGplayRelease).
     productFlavors {
-        register("foss")
-        register("gplay")
+        register("foss") { buildConfigField("boolean", "ROSENWEG_PLAY", "false") }
+        register("gplay") { buildConfigField("boolean", "ROSENWEG_PLAY", "true") }
     }
 
     sourceSets {
@@ -137,6 +140,13 @@ detekt {
     config.setFrom("$rootDir/detekt.yml")
     buildUponDefaultConfig = true
     allRules = false
+}
+
+// Rosenweg Play-Fassung (Flavor gplay): kein Rosenweg Updater, Apps aus Google Play duerfen sich nicht
+// selbst installieren (REQUEST_INSTALL_PACKAGES). cloud bringt ihn transitiv mit und ruft ihn seit
+// 0.15.2 nur per Name auf (ohne ihn fehlt dort "Nach Updates suchen").
+configurations.configureEach {
+    if (name.startsWith("gplay")) exclude(group = "ch.rosenweg4303", module = "updater")
 }
 
 dependencies {
