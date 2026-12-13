@@ -418,8 +418,8 @@ class MainActivity : SimpleActivity() {
         checkIntents(intent)
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
-        super.onActivityResult(requestCode, resultCode, resultData)
+    override fun onActivityResultReceived(requestCode: Int, resultCode: Int, resultData: Intent?) {
+        super.onActivityResultReceived(requestCode, resultCode, resultData)
         if (resultCode != RESULT_OK || resultData?.data == null) return
 
         val dataUri = resultData.data!!
@@ -833,7 +833,7 @@ class MainActivity : SimpleActivity() {
                 try {
                     val mimetypes = arrayOf("text/*", "application/json")
                     putExtra(Intent.EXTRA_MIME_TYPES, mimetypes)
-                    startActivityForResult(this, PICK_OPEN_FILE_INTENT)
+                    launchForResult(this, PICK_OPEN_FILE_INTENT)
                 } catch (e: ActivityNotFoundException) {
                     toast(org.fossify.commons.R.string.system_service_disabled, Toast.LENGTH_LONG)
                 } catch (e: Exception) {
@@ -1093,7 +1093,7 @@ class MainActivity : SimpleActivity() {
                 addCategory(Intent.CATEGORY_OPENABLE)
 
                 try {
-                    startActivityForResult(this, PICK_EXPORT_FILE_INTENT)
+                    launchForResult(this, PICK_EXPORT_FILE_INTENT)
                 } catch (e: ActivityNotFoundException) {
                     toast(org.fossify.commons.R.string.system_service_disabled, Toast.LENGTH_LONG)
                 } catch (e: NetworkErrorException) {
