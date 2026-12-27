@@ -5,7 +5,7 @@
 \nFür weitere Apps von Fossify besuche fossify.org.</string>
     <string name="cannot_share_empty_text">Eine leere Notiz kann nicht geteilt werden</string>
     <string name="new_note">Neue Notiz hinzufügen</string>
-    <string name="no_title">Bitte benenne deine Notiz</string>
+    <string name="no_title">Bitte benennen Sie Ihre Notiz</string>
     <string name="title_taken">Eine Notiz mit diesem Namen existiert bereits</string>
     <string name="open_note">Notiz öffnen</string>
     <string name="delete_note">Notiz löschen</string>
@@ -15,7 +15,7 @@
     <string name="general_note">Hauptnotiz</string>
     <string name="create_new_note">Neue Notiz erstellen</string>
     <string name="add_to_note">Zu Notiz hinzufügen</string>
-    <string name="unsaved_changes_warning">Du hast ungespeicherte Notizen. Was soll mit ihnen geschehen\?</string>
+    <string name="unsaved_changes_warning">Sie haben ungespeicherte Notizen. Was soll mit ihnen geschehen\?</string>
     <string name="note_shown_widget">Im Widget angezeigte Notiz:</string>
     <string name="show_note_title">Titel der Notiz anzeigen</string>
     <string name="new_note_type">Neue Notizart:</string>
@@ -23,10 +23,10 @@
     <string name="lock_note">Notiz sperren</string>
     <string name="unlock_note">Notiz entsperren</string>
     <string name="unlock_notes">Notizen entsperren</string>
-    <string name="found_locked_notes_info">Die folgenden Notizen sind gesperrt. Du kannst sie entweder einzeln entsperren oder den Export überspringen.</string>
+    <string name="found_locked_notes_info">Die folgenden Notizen sind gesperrt. Sie können sie entweder einzeln entsperren oder den Export überspringen.</string>
     <string name="note_content_locked">Der Inhalt der Notizen ist gesperrt.</string>
     <string name="show_content">Inhalt anzeigen</string>
-    <string name="locking_warning">ACHTUNG: Wenn du das Passwort für die Notizen vergisst, kannst du sie nicht mehr wiederherstellen oder auf den Inhalt der Notizen zugreifen.</string>
+    <string name="locking_warning">ACHTUNG: Wenn Sie das Passwort für die Notizen vergessen, können Sie sie nicht mehr wiederherstellen oder auf den Inhalt der Notizen zugreifen.</string>
     <string name="new_text_note">Neue Textnotiz</string>
     <string name="new_checklist">Neue Checkliste</string>
     <string name="cannot_load_over_internet">Die App kann keine Dateien über das Internet laden</string>
@@ -45,7 +45,7 @@
     <string name="display_success_message">Bei erfolgreichem Speichern Benachrichtigung anzeigen</string>
     <string name="links_and_emails_clickable">Links und E-Mail-Adressen anklickbar</string>
     <string name="place_cursor_end">Cursor an das Ende der Notiz setzen</string>
-    <string name="monospaced_font">Benutze Monospace Schrift</string>
+    <string name="monospaced_font">Monospace-Schrift verwenden</string>
     <string name="show_keyboard">Beim Start Tastatur anzeigen</string>
     <string name="show_word_count">Wortanzahl anzeigen</string>
     <string name="show_character_count">Zeichenanzahl anzeigen</string>
@@ -75,7 +75,7 @@
     <string name="faq_1_text">Wenn nur ein Widget aktiv ist, kann die Farbe über die Einstellungen unter dem Punkt Widgets angepasst werden, ansonsten muss es neu erstellt werden.</string>
     <string name="this_note_is_linked">Diese Notiz ist mit einer lokalen Datei verknüpft.</string>
     <string name="password_protect_note_deletion">Löschen von Notizen durch Passwort schützen</string>
-    <string name="allow_alarm_automatic_backups">Um Notizen automatisch zu sichern, musst du der App die Berechtigung erteilen, genaue Alarme zu planen.</string>
+    <string name="allow_alarm_automatic_backups">Um Notizen automatisch zu sichern, müssen Sie der App die Berechtigung erteilen, genaue Alarme zu planen.</string>
     <plurals name="num_checked_items">
         <item quantity="one">%d erledigter Eintrag</item>
         <item quantity="other">%d erledigte Einträge</item>
